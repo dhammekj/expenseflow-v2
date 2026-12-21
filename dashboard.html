@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | ExpenseFlow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="app" onload="loadDashboard()">
+  <aside class="sidebar">
+    <a class="brand" href="dashboard.html"><span class="brand-icon">₹</span> ExpenseFlow</a>
+    <nav class="navigation">
+      <a class="active" aria-current="page" href="dashboard.html">Dashboard</a>
+      <a href="history.html">Transactions</a>
+      <a href="analytics.html">Analytics</a>
+    </nav>
+    <button class="logout-btn" onclick="logout()">Log out</button>
+  </aside>
+  <main class="main">
+    <header class="page-header">
+      <div><p class="eyebrow">Personal finances</p><h1>Welcome, <span id="username">...</span></h1></div>
+      <button class="primary" type="button" id="incomeButton" onclick="openIncome()" disabled aria-label="Set monthly income"><span aria-hidden="true">＋</span> Income</button>
+    </header>
+    <div class="period-row">
+      <h2>Financial overview</h2>
+      <label class="month-label">Month <input id="selectedMonth" type="month" min="2000-01" onchange="changeMonth()" disabled></label>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite">Loading your records…</p>
+    <section class="summary" aria-label="Monthly summary">
+      <div class="summary-card balance-card">
+        <span>Balance</span><strong id="balance">—</strong><small>Income minus expenses</small>
+      </div>
+      <div class="summary-card">
+        <span>Income</span><strong id="income">—</strong><small id="incomeNote">Monthly income</small>
+      </div>
+    </section>
+    <div class="dashboard-grid">
+      <section class="panel">
+        <div class="panel-heading"><h2>Spending overview</h2><span id="spendingPeriod" class="muted"></span></div>
+        <div id="dashboardChart" class="chart" aria-label="Weekly spending"></div>
+      </section>
+      <section class="panel">
+        <h2>Add expense</h2>
+        <form id="transactionForm" class="stack" onsubmit="event.preventDefault(); addTransaction()">
+          <label>Description<input id="text" maxlength="200" placeholder="e.g. Groceries" required></label>
+          <div class="form-row">
+            <label>Amount (₹)<input id="amount" type="number" min="0.01" max="9999999999.99" step="0.01" placeholder="0.00" required></label>
+            <label>Date<input id="expenseDate" type="date" required></label>
+          </div>
+          <label>Category<select id="category" required><option>Food</option><option>Transport</option><option>Shopping</option><option>Education</option><option>Housing</option><option>Health</option><option>Entertainment</option><option>Other</option></select></label>
+          <button type="submit" class="primary" id="addButton" disabled>Add expense</button>
+        </form>
+      </section>
+    </div>
+    <section class="panel">
+      <div class="panel-heading"><h2>Recent transactions</h2><a class="text-link" href="history.html">View all →</a></div>
+      <div id="recentList" class="transaction-list"></div>
+    </section>
+  </main>
+  <dialog id="incomeDialog">
+    <form class="stack" id="incomeForm" onsubmit="event.preventDefault(); saveIncome()">
+      <div class="panel-heading"><h2>Set monthly income</h2><button type="button" class="icon-btn" aria-label="Close" onclick="document.getElementById('incomeDialog').close()">×</button></div>
+      <label>Income (₹)<input id="incomeAmount" type="number" min="0.01" max="9999999999.99" step="0.01" placeholder="10000" required></label>
+      <div class="form-row">
+        <label>Month<select id="incomeMonth" required><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label>
+        <label>Year<input id="incomeYear" type="number" min="2000" max="9999" step="1" required></label>
+      </div>
+      <p class="muted">Expenses never change your saved income. Saving again for the same month replaces that amount.</p>
+      <button class="primary" type="submit" id="saveIncomeButton">Save income</button>
+    </form>
+  </dialog>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="script.js"></script>
+  <script src="tracker.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transactions | ExpenseFlow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="app" onload="loadHistory()">
+  <aside class="sidebar">
+    <a class="brand" href="dashboard.html"><span class="brand-icon">₹</span> ExpenseFlow</a>
+    <nav class="navigation">
+      <a href="dashboard.html">Dashboard</a>
+      <a class="active" aria-current="page" href="history.html">Transactions</a>
+      <a href="analytics.html">Analytics</a>
+    </nav>
+    <button class="logout-btn" onclick="logout()">Log out</button>
+  </aside>
+  <main class="main">
+    <header class="page-header"><div><p class="eyebrow">Your records</p><h1>Transactions</h1></div><a class="primary" href="dashboard.html">＋ Add expense</a></header>
+    <p id="status" class="status" role="status" aria-live="polite">Loading your records…</p>
+    <section class="panel">
+      <div class="panel-heading"><h2>All transactions</h2><span class="muted" id="historyCount"></span></div>
+      <div class="filters">
+        <label>Search<input type="search" id="search" placeholder="Description or category" oninput="filterHistory()"></label>
+        <label>Month<input type="month" id="historyMonth" min="2000-01" onchange="filterHistory()"></label>
+        <label>Category<select id="historyCategory" onchange="filterHistory()"><option value="">All categories</option></select></label>
+        <button type="button" class="secondary" onclick="clearFilters()">Clear filters</button>
+      </div>
+      <div id="historyList" class="transaction-list"></div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="script.js"></script>
+  <script src="tracker.js"></script>
+</body>
+</html>

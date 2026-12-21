@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics | ExpenseFlow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="app" onload="loadAnalytics()">
+  <aside class="sidebar">
+    <a class="brand" href="dashboard.html"><span class="brand-icon">₹</span> ExpenseFlow</a>
+    <nav class="navigation">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="history.html">Transactions</a>
+      <a class="active" aria-current="page" href="analytics.html">Analytics</a>
+    </nav>
+    <button class="logout-btn" onclick="logout()">Log out</button>
+  </aside>
+  <main class="main">
+    <header class="page-header"><div><p class="eyebrow">Your spending</p><h1>Analytics</h1></div></header>
+    <p id="status" class="status" role="status" aria-live="polite">Loading your records…</p>
+    <section class="panel">
+      <div class="panel-heading"><h2>Expense overview</h2><span class="muted" id="analysisPeriod"></span></div>
+      <div class="segments" role="group" aria-label="Chart period">
+        <button id="dailyButton" type="button" class="active" aria-pressed="true" onclick="showAnalytics('day')">Daily</button>
+        <button id="monthlyButton" type="button" aria-pressed="false" onclick="showAnalytics('month')">Monthly</button>
+        <button id="yearlyButton" type="button" aria-pressed="false" onclick="showAnalytics('year')">Yearly</button>
+      </div>
+      <div class="chart-total"><span>Total expenses</span><strong id="analysisTotal">—</strong></div>
+      <div id="expenseChart" class="chart horizontal-chart" aria-label="Expense chart"></div>
+    </section>
+    <section class="panel">
+      <h2>Spending by category</h2>
+      <div id="categoryChart" class="chart horizontal-chart" aria-label="Category totals"></div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="script.js"></script>
+  <script src="tracker.js"></script>
+</body>
+</html>

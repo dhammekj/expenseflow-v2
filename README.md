@@ -4,6 +4,10 @@ A cloud-connected personal finance management application developed as an improv
 
 ExpenseFlow introduces persistent cloud storage, user authentication, complete CRUD operations, monthly income management, and an improved financial dashboard.
 
+## Live Demo
+
+[Launch ExpenseFlow V2](https://expenseflow-v2.vercel.app)
+
 ## Project Information
 
 - **Project Type:** Personal Development Project
@@ -11,7 +15,8 @@ ExpenseFlow introduces persistent cloud storage, user authentication, complete C
 - **Architecture:** Frontend with Backend-as-a-Service (BaaS)
 - **Database:** PostgreSQL
 - **Cloud Platform:** Supabase
-- **Deployment:** Vercel (planned)
+- **Deployment:** Vercel
+- **Status:** Live
 
 ## Project Evolution
 
@@ -47,7 +52,7 @@ After identifying its architectural, functional, and security limitations, I wor
 | PostgreSQL | Relational database |
 | Supabase JS SDK | Client-to-backend communication |
 | GitHub | Version control |
-| Vercel | Planned frontend hosting |
+| Vercel | frontend hosting |
 
 ## System Architecture
 
